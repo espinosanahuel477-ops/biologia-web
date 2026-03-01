@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biología — Mini Enciclopedia Visual</title>
+  <style>
+    /* ===== VARIABLES & RESET ===== */
+    :root {
+      --verde-oscuro: #1a3c2a;
+      --verde-medio: #2d6a4f;
+      --verde-vivo: #40916c;
+      --verde-claro: #74c69d;
+      --menta: #b7e4c7;
+      --crema: #f8f5f0;
+      --tierra: #8b6914;
+      --azul-bio: #1d6fa4;
+      --azul-claro: #90e0ef;
+      --texto: #1e1e1e;
+      --texto-suave: #4a5568;
+      --blanco: #ffffff;
+      --card-bg: #ffffff;
+      --nav-bg: rgba(26, 60, 42, 0.96);
+      --shadow: 0 8px 32px rgba(26,60,42,0.12);
+      --shadow-hover: 0 16px 48px rgba(26,60,42,0.22);
+      --radius: 18px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+      --fondo: #f4f9f5;
+    }
+
+    [data-theme="dark"] {
+      --fondo: #0e1f17;
+      --card-bg: #162a1e;
+      --texto: #e8f5ed;
+      --texto-suave: #94b8a3;
+      --crema: #1a2e22;
+      --nav-bg: rgba(10, 25, 17, 0.97);
+      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+      --shadow-hover: 0 16px 48px rgba(0,0,0,0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--fondo);
+      color: var(--texto);
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--fondo); }
+    ::-webkit-scrollbar-thumb { background: var(--verde-vivo); border-radius: 10px; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--verde-claro);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--menta);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-family: 'Arial', sans-serif;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      transition: background var(--transition), color var(--transition);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover {
+      background: rgba(116,198,157,0.18);
+      color: var(--verde-claro);
+    }
+
+    .theme-btn {
+      background: rgba(116,198,157,0.15);
+      border: 1px solid rgba(116,198,157,0.3);
+      color: var(--menta);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: 'Arial', sans-serif;
+      transition: all var(--transition);
+      margin-left: 0.75rem;
+    }
+
+    .theme-btn:hover {
+      background: rgba(116,198,157,0.3);
+      color: var(--blanco);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0.4rem;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--verde-claro);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(150deg, #0d2b1c 0%, #1a3c2a 40%, #2d6a4f 75%, #1d6fa4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Organic blobs in hero */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(64,145,108,0.25) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      border-radius: 50%;
+      animation: pulse-blob 6s ease-in-out infinite;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(29,111,164,0.2) 0%, transparent 70%);
+      bottom: 0; right: -50px;
+      border-radius: 50%;
+      animation: pulse-blob 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse-blob {
+      0%, 100% { transform: scale(1) translate(0,0); }
+      50% { transform: scale(1.15) translate(20px, -20px); }
+    }
+
+    .hero-dna {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      animation: float 4s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    #hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--blanco);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 1rem;
+    }
+
+    #hero h1 em {
+      color: var(--verde-claro);
+      font-style: italic;
+    }
+
+    #hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--verde-vivo);
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-family: 'Arial', sans-serif;
+      font-weight: 600;
+      transition: all var(--transition);
+      box-shadow: 0 4px 20px rgba(64,145,108,0.4);
+      letter-spacing: 0.03em;
+    }
+
+    .btn-primary:hover {
+      background: var(--verde-claro);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(64,145,108,0.55);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--menta);
+      border: 1px solid rgba(183,228,199,0.4);
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-family: 'Arial', sans-serif;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(183,228,199,0.1);
+      border-color: var(--menta);
+      transform: translateY(-3px);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      font-family: Arial, sans-serif;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== SECTIONS GENERAL ===== */
+    section { padding: 5rem 2rem; }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(64,145,108,0.12);
+      color: var(--verde-vivo);
+      border: 1px solid rgba(64,145,108,0.25);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 400;
+      color: var(--texto);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .section-title em { color: var(--verde-vivo); font-style: italic; }
+
+    .section-desc {
+      color: var(--texto-suave);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== SECTION: QUE ES BIOLOGIA ===== */
+    #que-es {
+      background: var(--crema);
+    }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .what-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid rgba(64,145,108,0.1);
+    }
+
+    .mini-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .mini-card .icon { font-size: 2.2rem; margin-bottom: 0.75rem; display: block; }
+
+    .mini-card h4 {
+      font-size: 0.85rem;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.4rem;
+    }
+
+    [data-theme="dark"] .mini-card h4 { color: var(--verde-claro); }
+
+    .mini-card p {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .bio-quote {
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+      color: var(--blanco);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bio-quote::before {
+      content: '"';
+      font-size: 8rem;
+      position: absolute;
+      top: -2rem;
+      left: 1rem;
+      color: rgba(255,255,255,0.08);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .bio-quote p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bio-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--verde-claro);
+      font-family: Arial, sans-serif;
+    }
+
+    /* ===== SECTION: RAMAS ===== */
+    #ramas { background: var(--fondo); }
+
+    .ramas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .rama-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(64,145,108,0.08);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rama-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--verde-vivo), var(--azul-bio));
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      transform-origin: left;
+    }
+
+    .rama-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+    .rama-card:hover::after { transform: scaleX(1); }
+
+    .rama-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+    .rama-card h3 {
+      font-size: 1.15rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.6rem;
+    }
+
+    [data-theme="dark"] .rama-card h3 { color: var(--verde-claro); }
+
+    .rama-card p {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ===== SECTION: CELULAS ===== */
+    #celulas { background: var(--crema); }
+
+    .celulas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .celula-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(64,145,108,0.1);
+      transition: transform var(--transition);
+    }
+
+    .celula-card:hover { transform: translateY(-5px); }
+
+    .celula-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(64,145,108,0.15);
+    }
+
+    .celula-icon-big { font-size: 3rem; }
+
+    .celula-header h3 { font-size: 1.4rem; color: var(--verde-oscuro); margin-bottom: 0.25rem; }
+    [data-theme="dark"] .celula-header h3 { color: var(--verde-claro); }
+    .celula-header span { font-size: 0.8rem; font-family: Arial, sans-serif; color: var(--texto-suave); }
+
+    .parte-list { list-style: none; }
+
+    .parte-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed rgba(64,145,108,0.12);
+    }
+
+    .parte-item:last-child { border-bottom: none; }
+
+    .parte-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--verde-vivo);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .parte-item strong {
+      display: block;
+      font-size: 0.88rem;
+      font-family: Arial, sans-serif;
+      color: var(--texto);
+      margin-bottom: 0.2rem;
+    }
+
+    .parte-item p {
+      font-size: 0.8rem;
+      font-family: Arial, sans-serif;
+      color: var(--texto-suave);
+      line-height: 1.5;
+    }
+
+    /* ===== SECTION: ADN ===== */
+    #adn { background: linear-gradient(160deg, #0d2b1c 0%, #1a3c2a 50%, #0c2340 100%); }
+
+    #adn .section-tag { background: rgba(144,224,239,0.15); color: var(--azul-claro); border-color: rgba(144,224,239,0.3); }
+    #adn .section-title { color: var(--blanco); }
+    #adn .section-title em { color: var(--azul-claro); }
+    #adn .section-desc { color: rgba(255,255,255,0.7); }
+
+    .adn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .adn-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .adn-fact {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .adn-fact:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateX(6px);
+    }
+
+    .adn-fact h4 {
+      font-size: 0.95rem;
+      font-family: Arial, sans-serif;
+      color: var(--verde-claro);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .adn-fact p {
+      font-size: 0.86rem;
+      color: rgba(255,255,255,0.65);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .bases-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .bases-card h4 {
+      color: var(--azul-claro);
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .base-pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background var(--transition);
+    }
+
+    .base-pair:hover { background: rgba(255,255,255,0.1); }
+
+    .base-letter {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      font-size: 1.1rem;
+    }
+
+    .adenina { background: rgba(255, 100, 100, 0.3); color: #ff8080; border: 1px solid rgba(255,100,100,0.4); }
+    .timina { background: rgba(255, 200, 100, 0.3); color: #ffd080; border: 1px solid rgba(255,200,100,0.4); }
+    .citosina { background: rgba(100, 200, 255, 0.3); color: #80d4ff; border: 1px solid rgba(100,200,255,0.4); }
+    .guanina { background: rgba(100, 255, 150, 0.3); color: #80ff9a; border: 1px solid rgba(100,255,150,0.4); }
+
+    .pair-connector {
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0, rgba(255,255,255,0.2) 4px, transparent 4px, transparent 8px);
+      margin: 0 0.75rem;
+    }
+
+    .base-name {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      min-width: 70px;
+    }
+
+    .helix-stat {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .h-stat {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .h-stat .num {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--verde-claro);
+      font-family: Arial, sans-serif;
+      display: block;
+    }
+
+    .h-stat .lbl {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+      font-family: Arial, sans-serif;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* ===== SECTION: EVOLUCION ===== */
+    #evolucion { background: var(--fondo); }
+
+    .evolucion-content {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .darwin-box {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--verde-vivo);
+      margin-bottom: 1.5rem;
+    }
+
+    .darwin-box h4 {
+      font-size: 0.8rem;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--verde-vivo);
+      margin-bottom: 1rem;
+    }
+
+    .darwin-box ul { list-style: none; }
+
+    .darwin-box li {
+      padding: 0.6rem 0;
+      font-size: 0.9rem;
+      font-family: Arial, sans-serif;
+      color: var(--texto-suave);
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      border-bottom: 1px dashed rgba(64,145,108,0.12);
+    }
+
+    .darwin-box li:last-child { border-bottom: none; }
+
+    .ev-tree {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .tree-emoji { font-size: 5rem; display: block; margin-bottom: 1rem; animation: sway 4s ease-in-out infinite; }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .ev-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+
+    .ev-stat {
+      background: var(--fondo);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .ev-stat .big { font-size: 1.5rem; font-weight: 700; color: var(--verde-vivo); display: block; font-family: Arial, sans-serif; }
+    .ev-stat .sm { font-size: 0.72rem; color: var(--texto-suave); font-family: Arial, sans-serif; }
+
+    /* ===== SECTION: ECOSISTEMAS ===== */
+    #ecosistemas { background: var(--crema); }
+
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .eco-card {
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eco-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-hover); }
+
+    .eco-card.selva { background: linear-gradient(135deg, #1b4332, #2d6a4f); color: white; }
+    .eco-card.oceano { background: linear-gradient(135deg, #023e8a, #0096c7); color: white; }
+    .eco-card.desierto { background: linear-gradient(135deg, #7f4f24, #b5838d); color: white; }
+    .eco-card.pradera { background: linear-gradient(135deg, #386641, #6a994e); color: white; }
+    .eco-card.tundra { background: linear-gradient(135deg, #2b4162, #12664f); color: white; }
+    .eco-card.coral { background: linear-gradient(135deg, #9b2226, #e76f51); color: white; }
+
+    .eco-big-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+    .eco-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .eco-card p { font-size: 0.78rem; opacity: 0.85; font-family: Arial, sans-serif; line-height: 1.5; }
+
+    .pirамида-food {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .piramida-food h3 {
+      color: var(--verde-oscuro);
+      margin-bottom: 2rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    [data-theme="dark"] .piramida-food h3 { color: var(--verde-claro); }
+
+    .nivel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: white;
+      gap: 0.5rem;
+      transition: transform var(--transition);
+    }
+
+    .nivel:hover { transform: scaleX(1.03); }
+    .nivel.n1 { background: #e63946; width: 35%; margin-left: auto; margin-right: auto; }
+    .nivel.n2 { background: #f4a261; width: 55%; }
+    .nivel.n3 { background: #2a9d8f; width: 75%; }
+    .nivel.n4 { background: #457b9d; width: 90%; }
+    .nivel.n5 { background: #1d3557; width: 100%; }
+
+    /* ===== SECTION: SISTEMA HUMANO ===== */
+    #sistema { background: var(--fondo); }
+
+    .sistemas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .sistema-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(64,145,108,0.08);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .sistema-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+    .sistema-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .s-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .s-icon.rojo { background: rgba(230,57,70,0.12); }
+    .s-icon.azul { background: rgba(29,111,164,0.12); }
+    .s-icon.verde { background: rgba(64,145,108,0.12); }
+    .s-icon.naranja { background: rgba(244,162,97,0.15); }
+    .s-icon.morado { background: rgba(138,43,226,0.1); }
+    .s-icon.amarillo { background: rgba(255,200,30,0.15); }
+    .s-icon.rosa { background: rgba(255,105,180,0.12); }
+    .s-icon.turquesa { background: rgba(42,157,143,0.12); }
+
+    .sistema-card h3 {
+      font-size: 1rem;
+      color: var(--verde-oscuro);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .sistema-card h3 { color: var(--verde-claro); }
+
+    .sistema-card p {
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .sistema-card .fun-fact {
+      font-size: 0.75rem;
+      background: rgba(64,145,108,0.08);
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      color: var(--verde-oscuro);
+      font-family: Arial, sans-serif;
+      border-left: 3px solid var(--verde-vivo);
+    }
+
+    [data-theme="dark"] .sistema-card .fun-fact { color: var(--verde-claro); background: rgba(64,145,108,0.15); }
+
+    /* ===== SECTION: CURIOSIDADES ===== */
+    #curiosidades { background: var(--crema); }
+
+    .curiosidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .curiosidad-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(64,145,108,0.08);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+
+    .curiosidad-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+    .curiosidad-num {
+      position: absolute;
+      top: -1px; right: 1.5rem;
+      background: var(--verde-vivo);
+      color: white;
+      font-size: 0.7rem;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 0 0 8px 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .curiosidad-card h4 {
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.75rem;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    [data-theme="dark"] .curiosidad-card h4 { color: var(--verde-claro); }
+
+    .curiosidad-card p {
+      font-size: 0.87rem;
+      color: var(--texto-suave);
+      font-family: Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    /* ===== SECTION: TIMELINE ===== */
+    #timeline { background: var(--fondo); }
+
+    .tl-container { position: relative; max-width: 800px; margin: 0 auto; }
+
+    .tl-line {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--verde-vivo), var(--azul-bio));
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: calc(50% + 2.5rem);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .tl-item.right {
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: calc(50% + 2.5rem);
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: 50%;
+      top: 1.5rem;
+      width: 14px; height: 14px;
+      background: var(--verde-vivo);
+      border: 3px solid var(--fondo);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 3px rgba(64,145,108,0.2);
+      transition: transform var(--transition);
+    }
+
+    .tl-item:hover .tl-dot { transform: translateX(-50%) scale(1.5); }
+
+    .tl-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      max-width: 340px;
+      border: 1px solid rgba(64,145,108,0.08);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .tl-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    .tl-year {
+      font-size: 0.75rem;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      color: var(--verde-vivo);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-card h4 {
+      font-size: 1rem;
+      color: var(--texto);
+      margin-bottom: 0.5rem;
+      font-family: Arial, sans-serif;
+    }
+
+    .tl-card p {
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ===== SECTION: DATOS ===== */
+    #datos { background: linear-gradient(150deg, #1a3c2a 0%, #2d6a4f 50%, #1d6fa4 100%); }
+
+    #datos .section-tag { background: rgba(183,228,199,0.15); color: var(--menta); border-color: rgba(183,228,199,0.3); }
+    #datos .section-title { color: var(--blanco); }
+    #datos .section-desc { color: rgba(255,255,255,0.7); }
+
+    .datos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .dato-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .dato-card:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-6px);
+    }
+
+    .dato-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+
+    .dato-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--verde-claro);
+      font-family: Arial, sans-serif;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .dato-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--verde-oscuro);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.8rem;
+      color: var(--verde-claro);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    footer p { font-size: 0.85rem; font-family: Arial, sans-serif; line-height: 1.8; }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--verde-claro);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-family: Arial, sans-serif;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--blanco); }
+
+    .footer-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--verde-vivo);
+      margin: 1.5rem auto;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    #back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px; height: 50px;
+      background: var(--verde-vivo);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(64,145,108,0.4);
+      transition: all var(--transition);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    #back-top.visible { opacity: 1; pointer-events: all; }
+    #back-top:hover { background: var(--verde-oscuro); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(64,145,108,0.5); }
+
+    /* ===== FADE IN ANIMATION ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .what-grid, .celulas-grid, .adn-grid, .evolucion-content { grid-template-columns: 1fr; }
+      .tl-line { left: 20px; }
+      .tl-item, .tl-item.right { padding-left: 60px; padding-right: 0; justify-content: flex-start; }
+      .tl-dot { left: 20px; }
+      .tl-card { max-width: 100%; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--nav-bg); padding: 1rem; gap: 0.5rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .ramas-grid, .sistemas-grid, .curiosidades-grid { grid-template-columns: 1fr; }
+      .eco-grid { grid-template-columns: repeat(2, 1fr); }
+      .datos-grid { grid-template-columns: repeat(2, 1fr); }
+      .ev-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .eco-grid, .datos-grid, .helix-stat { grid-template-columns: 1fr; }
+      .nav-logo span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="navbar" role="navigation" aria-label="Navegación principal">
+  <a href="#hero" class="nav-logo">🧬 <span>BioEnciclopedia</span></a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#que-es">Qué es</a></li>
+    <li><a href="#ramas">Ramas</a></li>
+    <li><a href="#celulas">Células</a></li>
+    <li><a href="#adn">ADN</a></li>
+    <li><a href="#evolucion">Evolución</a></li>
+    <li><a href="#ecosistemas">Ecosistemas</a></li>
+    <li><a href="#sistema">Sistemas</a></li>
+    <li><a href="#timeline">Historia</a></li>
+  </ul>
+
+  <div style="display:flex;align-items:center;gap:0.5rem">
+    <button class="theme-btn" id="theme-toggle" aria-label="Cambiar tema">🌙 Oscuro</button>
+    <div class="hamburger" id="hamburger" aria-label="Menú" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="hero" role="banner">
+  <div class="hero-dna">🧬</div>
+  <h1>La <em>Ciencia</em> de la<br>Vida</h1>
+  <p>Una enciclopedia visual interactiva que explora los misterios más fascinantes de la biología, desde el ADN hasta los ecosistemas del planeta.</p>
+  <div class="hero-cta">
+    <a href="#que-es" class="btn-primary">Explorar ahora</a>
+    <a href="#timeline" class="btn-secondary">Ver historia</a>
+  </div>
+  <div class="scroll-indicator">▼ Desplázate para explorar</div>
+</header>
+
+<!-- ===== 1. QUÉ ES BIOLOGÍA ===== -->
+<section id="que-es" aria-labelledby="que-es-title">
+  <div class="container">
+    <div class="what-grid">
+      <div>
+        <div class="section-tag">🔬 Fundamentos</div>
+        <h2 class="section-title" id="que-es-title">¿Qué es la <em>Biología</em>?</h2>
+        <p class="section-desc">
+          La biología es la ciencia que estudia la vida en todas sus formas y manifestaciones. 
+          Proviene del griego <em>bios</em> (vida) y <em>logos</em> (estudio). Abarca todo lo que 
+          está vivo, desde los microorganismos más diminutos hasta los ecosistemas más complejos.
+        </p>
+        <p class="section-desc" style="margin-top: -1.5rem;">
+          Esta ciencia busca comprender cómo los organismos nacen, crecen, se reproducen, 
+          interactúan entre sí y con su entorno, y finalmente mueren. Es el puente entre la 
+          química, la física y el mundo vivo que habitamos.
+        </p>
+        <div class="bio-quote">
+          <p>"La nada que es la vida y el todo que es el universo vivo se estudian en una sola ciencia: la biología."</p>
+          <cite>— Principio fundamental de las ciencias naturales</cite>
+        </div>
+      </div>
+      <div class="what-visual fade-in">
+        <div class="mini-card">
+          <span class="icon">🌱</span>
+          <h4>Vegetal</h4>
+          <p>Plantas, algas, hongos y sus procesos vitales</p>
+        </div>
+        <div class="mini-card">
+          <span class="icon">🐾</span>
+          <h4>Animal</h4>
+          <p>Fauna del planeta en toda su diversidad</p>
+        </div>
+        <div class="mini-card">
+          <span class="icon">🦠</span>
+          <h4>Microbiana</h4>
+          <p>Bacterias, virus y microorganismos invisibles</p>
+        </div>
+        <div class="mini-card">
+          <span class="icon">🧫</span>
+          <h4>Celular</h4>
+          <p>La unidad básica de toda vida conocida</p>
+        </div>
+        <div class="mini-card">
+          <span class="icon">🧬</span>
+          <h4>Genética</h4>
+          <p>La herencia y el código de la vida</p>
+        </div>
+        <div class="mini-card">
+          <span class="icon">🌍</span>
+          <h4>Ecológica</h4>
+          <p>Relaciones entre organismos y ambiente</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. RAMAS ===== -->
+<section id="ramas" aria-labelledby="ramas-title">
+  <div class="container">
+    <div class="section-tag">🌿 Especialidades</div>
+    <h2 class="section-title" id="ramas-title">Ramas de la <em>Biología</em></h2>
+    <p class="section-desc">La biología se divide en numerosas disciplinas especializadas, cada una dedicada a explorar un aspecto específico del mundo viviente.</p>
+
+    <div class="ramas-grid">
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🌿</span>
+        <h3>Botánica</h3>
+        <p>Estudia el reino vegetal: su estructura, fisiología, ecología, distribución y clasificación. Incluye desde algas hasta árboles gigantes.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🦁</span>
+        <h3>Zoología</h3>
+        <p>Ciencia dedicada al reino animal. Examina su comportamiento, anatomía, fisiología, distribución y evolución en todos los ambientes.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🦠</span>
+        <h3>Microbiología</h3>
+        <p>Estudia organismos microscópicos: bacterias, virus, hongos unicelulares y protozoos, y su impacto en la salud y el ambiente.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🧬</span>
+        <h3>Genética</h3>
+        <p>Analiza la herencia biológica y la variación en los organismos. Trabaja con genes, cromosomas y expresión del ADN.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🧪</span>
+        <h3>Bioquímica</h3>
+        <p>Estudia los procesos químicos que ocurren en los seres vivos: metabolismo, enzimas, proteínas, lípidos y carbohidratos.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🌊</span>
+        <h3>Ecología</h3>
+        <p>Investiga las relaciones entre los organismos y su entorno, incluyendo cadenas alimentarias, ciclos de nutrientes y biodiversidad.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🔬</span>
+        <h3>Biología Celular</h3>
+        <p>Estudia la célula como unidad básica de la vida: su estructura, función, comunicación, reproducción y muerte celular programada.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🐟</span>
+        <h3>Fisiología</h3>
+        <p>Analiza el funcionamiento de los sistemas y órganos: cómo respiran, digieren, se mueven y mantienen el equilibrio interno.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🦕</span>
+        <h3>Paleontología</h3>
+        <p>Estudia los organismos extintos a través de sus fósiles para reconstruir la historia de la vida en la Tierra.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🧠</span>
+        <h3>Neurobiología</h3>
+        <p>Investiga el sistema nervioso: neuronas, sinapsis, cerebro, percepción y los mecanismos del comportamiento animal.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">💻</span>
+        <h3>Bioinformática</h3>
+        <p>Combina biología con computación para analizar datos genómicos masivos, proteínas y diseñar nuevos fármacos.</p>
+      </article>
+      <article class="rama-card fade-in">
+        <span class="rama-icon">🌡️</span>
+        <h3>Biología Marina</h3>
+        <p>Estudia los ecosistemas oceánicos y los organismos acuáticos marinos, desde plancton microscópico hasta ballenas azules.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. CÉLULAS ===== -->
+<section id="celulas" aria-labelledby="celulas-title">
+  <div class="container">
+    <div class="section-tag">🔬 Unidad de Vida</div>
+    <h2 class="section-title" id="celulas-title">La <em>Célula</em></h2>
+    <p class="section-desc">La célula es la unidad estructural y funcional de todos los seres vivos. Existen dos tipos principales según su complejidad interna.</p>
+
+    <div class="celulas-grid fade-in">
+      <!-- Célula Animal -->
+      <article class="celula-card">
+        <div class="celula-header">
+          <span class="celula-icon-big">🐾</span>
+          <div>
+            <h3>Célula Animal</h3>
+            <span>Eucariota — Sin pared celular</span>
+          </div>
+        </div>
+        <ul class="parte-list">
+          <li class="parte-item"><div class="parte-dot"></div><div><strong>Núcleo</strong><p>Contiene el ADN y dirige todas las actividades celulares.</p></div></li>
+          <li class="parte-item"><div class="parte-dot"></div><div><strong>Mitocondrias</strong><p>Generan energía (ATP) mediante respiración celular. "Las plantas de energía" de la célula.</p></div></li>
+          <li class="parte-item"><div class="parte-dot"></div><div><strong>Membrana Plasmática</strong><p>Capa flexible que regula el ingreso y salida de sustancias.</p></div></li>
+          <li class="parte-item"><div class="parte-dot"></div><div><strong>Retículo Endoplasmático</strong><p>Sistema de membranas para síntesis y transporte de proteínas y lípidos.</p></div></li>
+          <li class="parte-item"><div class="parte-dot"></div><div><strong>Aparato de Golgi</strong><p>Modifica, empaqueta y distribuye proteínas y lípidos.</p></div></li>
+          <li class="parte-item"><div class="parte-dot"></div><div><strong>Centrosoma</strong><p>Organiza el huso mitótico durante la división celular.</p></div></li>
+          <li class="parte-item"><div class="parte-dot"></div><div><strong>Lisosomas</strong><p>Contienen enzimas digestivas que degradan materiales de desecho.</p></div></li>
+        </ul>
+      </article>
+
+      <!-- Célula Vegetal -->
+      <article class="celula-card">
+        <div class="celula-header">
+          <span class="celula-icon-big">🌿</span>
+          <div>
+            <h3>Célula Vegetal</h3>
+            <span>Eucariota — Con pared celular rígida</span>
+          </div>
+        </div>
+        <ul class="parte-list">
+          <li class="parte-item"><div class="parte-dot" style="background:var(--verde-claro)"></div><div><strong>Pared Celular</strong><p>Cubierta rígida de celulosa que da forma y protección. Exclusiva de vegetales.</p></div></li>
+          <li class="parte-item"><div class="parte-dot" style="background:var(--verde-claro)"></div><div><strong>Cloroplastos</strong><p>Realizan la fotosíntesis: convierten luz solar en glucosa. Contienen clorofila.</p></div></li>
+          <li class="parte-item"><div class="parte-dot" style="background:var(--verde-claro)"></div><div><strong>Vacuola Central</strong><p>Gran organelo que almacena agua y nutrientes, manteniendo la turgencia celular.</p></div></li>
+          <li class="parte-item"><div class="parte-dot" style="background:var(--verde-claro)"></div><div><strong>Núcleo</strong><p>Contiene el material genético y controla la expresión génica.</p></div></li>
+          <li class="parte-item"><div class="parte-dot" style="background:var(--verde-claro)"></div><div><strong>Mitocondrias</strong><p>Producen energía al igual que en la célula animal.</p></div></li>
+          <li class="parte-item"><div class="parte-dot" style="background:var(--verde-claro)"></div><div><strong>Plasmodesmos</strong><p>Canales que conectan células vecinas para comunicación e intercambio.</p></div></li>
+          <li class="parte-item"><div class="parte-dot" style="background:var(--verde-claro)"></div><div><strong>Membrana Plasmática</strong><p>Ubicada por debajo de la pared celular, regula el transporte.</p></div></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. ADN Y GENÉTICA ===== -->
+<section id="adn" aria-labelledby="adn-title">
+  <div class="container">
+    <div class="section-tag">🧬 Código de la Vida</div>
+    <h2 class="section-title" id="adn-title">ADN y <em>Genética</em></h2>
+    <p class="section-desc">El ADN es la molécula que contiene las instrucciones genéticas para el desarrollo, funcionamiento y reproducción de todos los seres vivos conocidos.</p>
+
+    <div class="adn-grid fade-in">
+      <div class="adn-facts">
+        <div class="adn-fact">
+          <h4>🔬 ¿Qué es el ADN?</h4>
+          <p>El Ácido Desoxirribonucleico (ADN) es una macromolécula en forma de doble hélice formada por nucleótidos. Está presente en el núcleo de cada célula y contiene toda la información genética del organismo.</p>
+        </div>
+        <div class="adn-fact">
+          <h4>🧩 Genes y Cromosomas</h4>
+          <p>Los genes son segmentos del ADN que codifican proteínas específicas. Los humanos tenemos ~25,000 genes organizados en 23 pares de cromosomas. Cada gen puede tener múltiples versiones llamadas alelos.</p>
+        </div>
+        <div class="adn-fact">
+          <h4>👨‍👩‍👧 Herencia Mendeliana</h4>
+          <p>Gregor Mendel descubrió las leyes de la herencia: los rasgos se transmiten mediante genes dominantes y recesivos. Un rasgo recesivo solo se manifiesta cuando el individuo recibe dos copias del alelo recesivo.</p>
+        </div>
+        <div class="adn-fact">
+          <h4>✏️ Mutaciones</h4>
+          <p>Son cambios en la secuencia del ADN. Pueden ser espontáneas o inducidas por radiación, químicos o virus. Algunas son neutras, otras beneficiosas (evolución) y otras causan enfermedades.</p>
+        </div>
+        <div class="adn-fact">
+          <h4>🔧 CRISPR-Cas9</h4>
+          <p>Tecnología revolucionaria que permite editar el ADN con precisión quirúrgica. Está transformando la medicina, la agricultura y el tratamiento de enfermedades genéticas como la anemia falciforme.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="bases-card">
+          <h4>⚗️ Las 4 Bases Nitrogenadas</h4>
+
+          <div class="base-pair">
+            <div>
+              <div class="base-letter adenina">A</div>
+              <div class="base-name">Adenina</div>
+            </div>
+            <div class="pair-connector"></div>
+            <div>
+              <div class="base-letter timina">T</div>
+              <div class="base-name">Timina</div>
+            </div>
+          </div>
+
+          <div class="base-pair">
+            <div>
+              <div class="base-letter citosina">C</div>
+              <div class="base-name">Citosina</div>
+            </div>
+            <div class="pair-connector"></div>
+            <div>
+              <div class="base-letter guanina">G</div>
+              <div class="base-name">Guanina</div>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;padding:0.85rem;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+            <p style="font-size:0.78rem;color:rgba(255,255,255,0.6);font-family:Arial,sans-serif;text-align:center;line-height:1.6">
+              A siempre se une con T (2 puentes de hidrógeno)<br>
+              C siempre se une con G (3 puentes de hidrógeno)
+            </p>
+          </div>
+
+          <div class="helix-stat">
+            <div class="h-stat">
+              <span class="num">3.2B</span>
+              <span class="lbl">Pares de bases en el genoma humano</span>
+            </div>
+            <div class="h-stat">
+              <span class="num">~2m</span>
+              <span class="lbl">Longitud del ADN en cada célula</span>
+            </div>
+            <div class="h-stat">
+              <span class="num">99.9%</span>
+              <span class="lbl">ADN idéntico entre humanos</span>
+            </div>
+            <div class="h-stat">
+              <span class="num">98.7%</span>
+              <span class="lbl">ADN compartido con chimpancés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. EVOLUCIÓN ===== -->
+<section id="evolucion" aria-labelledby="evolucion-title">
+  <div class="container">
+    <div class="section-tag">🦋 Cambio en el Tiempo</div>
+    <h2 class="section-title" id="evolucion-title">Teoría de la <em>Evolución</em></h2>
+    <p class="section-desc">La evolución explica cómo las especies cambian con el tiempo a través de la selección natural, la herencia y la variación genética.</p>
+
+    <div class="evolucion-content fade-in">
+      <div>
+        <div class="darwin-box">
+          <h4>🎯 Principios de la Selección Natural (Darwin)</h4>
+          <ul>
+            <li>🔄 <span><strong>Variación:</strong> Los individuos de una especie presentan diferencias entre sí en características físicas y fisiológicas.</span></li>
+            <li>🧬 <span><strong>Herencia:</strong> Las características se transmiten de padres a hijos a través de los genes.</span></li>
+            <li>⚔️ <span><strong>Lucha por la existencia:</strong> Los recursos son limitados y los seres vivos compiten por sobrevivir.</span></li>
+            <li>🏆 <span><strong>Supervivencia del más apto:</strong> Los mejor adaptados sobreviven y se reproducen más exitosamente.</span></li>
+            <li>🌱 <span><strong>Selección natural:</strong> El ambiente "selecciona" las variantes más ventajosas a lo largo de generaciones.</span></li>
+          </ul>
+        </div>
+
+        <div class="darwin-box" style="border-left-color: var(--azul-bio);">
+          <h4>📌 Evidencias de la Evolución</h4>
+          <ul>
+            <li>🦴 <span><strong>Registro fósil:</strong> Muestra la secuencia de organismos a lo largo del tiempo geológico.</span></li>
+            <li>🧬 <span><strong>Genómica comparada:</strong> Similitudes en el ADN entre especies relacionadas.</span></li>
+            <li>🐟 <span><strong>Anatomía comparada:</strong> Estructuras homólogas y vestigiales en distintas especies.</span></li>
+            <li>🌍 <span><strong>Biogeografía:</strong> Distribución de especies relacionadas según historia geológica.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="ev-tree">
+          <span class="tree-emoji">🌳</span>
+          <h3 style="font-size:1rem;font-family:Arial,sans-serif;color:var(--verde-oscuro);margin-bottom:0.5rem;">Árbol de la Vida</h3>
+          <p style="font-size:0.83rem;font-family:Arial,sans-serif;color:var(--texto-suave);line-height:1.7;">Todos los seres vivos en la Tierra descienden de un antepasado común universal (LUCA — <em>Last Universal Common Ancestor</em>) que vivió hace ~3.8 mil millones de años.</p>
+          <div class="ev-stats">
+            <div class="ev-stat">
+              <span class="big">8.7M</span>
+              <span class="sm">Especies estimadas en la Tierra</span>
+            </div>
+            <div class="ev-stat">
+              <span class="big">3.8Ga</span>
+              <span class="sm">Años del origen de la vida</span>
+            </div>
+            <div class="ev-stat">
+              <span class="big">~1M</span>
+              <span class="sm">Especies descritas por la ciencia</span>
+            </div>
+            <div class="ev-stat">
+              <span class="big">5</span>
+              <span class="sm">Grandes extinciones masivas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. ECOSISTEMAS ===== -->
+<section id="ecosistemas" aria-labelledby="eco-title">
+  <div class="container">
+    <div class="section-tag">🌍 Naturaleza</div>
+    <h2 class="section-title" id="eco-title">Los grandes <em>Ecosistemas</em></h2>
+    <p class="section-desc">Un ecosistema es una comunidad de organismos vivos que interactúan entre sí y con su entorno físico como una unidad funcional.</p>
+
+    <div class="eco-grid fade-in">
+      <div class="eco-card selva">
+        <span class="eco-big-icon">🌴</span>
+        <h3>Selva Tropical</h3>
+        <p>Mayor biodiversidad del planeta. Cubre solo el 6% de la superficie pero alberga más del 50% de las especies.</p>
+      </div>
+      <div class="eco-card oceano">
+        <span class="eco-big-icon">🌊</span>
+        <h3>Océano</h3>
+        <p>Cubre el 71% de la Tierra. Produce el 50% del oxígeno planetario y regula el clima global.</p>
+      </div>
+      <div class="eco-card desierto">
+        <span class="eco-big-icon">🏜️</span>
+        <h3>Desierto</h3>
+        <p>Ocupa el 33% de la superficie terrestre. Sus habitantes tienen adaptaciones únicas para conservar agua.</p>
+      </div>
+      <div class="eco-card pradera">
+        <span class="eco-big-icon">🌾</span>
+        <h3>Pradera</h3>
+        <p>Ecosistemas de gramíneas que sustentan enormes manadas de herbívoros y sus predadores.</p>
+      </div>
+      <div class="eco-card tundra">
+        <span class="eco-big-icon">❄️</span>
+        <h3>Tundra</h3>
+        <p>Suelos permanentemente congelados (permafrost). Almacena enormes cantidades de carbono orgánico.</p>
+      </div>
+      <div class="eco-card coral">
+        <span class="eco-big-icon">🐠</span>
+        <h3>Arrecife de Coral</h3>
+        <p>El 25% de todas las especies marinas habita estos ecosistemas que cubren menos del 1% del océano.</p>
+      </div>
+    </div>
+
+    <div class="pirамида-food fade-in">
+      <h3>Pirámide de Energía Trófica</h3>
+      <div class="nivel n1">🦅 Súper Depredadores</div>
+      <div class="nivel n2">🦊 Depredadores</div>
+      <div class="nivel n3">🐇 Herbívoros</div>
+      <div class="nivel n4">🌿 Plantas (Productores)</div>
+      <div class="nivel n5">☀️ Energía Solar</div>
+      <p style="font-size:0.78rem;font-family:Arial,sans-serif;color:var(--texto-suave);margin-top:1rem;line-height:1.6">Solo el 10% de la energía se transfiere entre cada nivel trófico. El resto se pierde como calor (Regla del 10%).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. SISTEMA HUMANO ===== -->
+<section id="sistema" aria-labelledby="sistema-title">
+  <div class="container">
+    <div class="section-tag">🫀 Cuerpo Humano</div>
+    <h2 class="section-title" id="sistema-title">Sistemas del <em>Cuerpo Humano</em></h2>
+    <p class="section-desc">El cuerpo humano es una obra maestra de ingeniería biológica con múltiples sistemas trabajando en perfecta coordinación.</p>
+
+    <div class="sistemas-grid">
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon rojo">🫀</div>
+          <h3>Sistema Circulatorio</h3>
+        </div>
+        <p>Corazón, arterias, venas y capilares transportan sangre por todo el cuerpo, llevando oxígeno y nutrientes a cada célula.</p>
+        <div class="fun-fact">💡 El corazón late ~100,000 veces al día y bombea ~7,500 litros de sangre.</div>
+      </article>
+
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon azul">🫁</div>
+          <h3>Sistema Respiratorio</h3>
+        </div>
+        <p>Pulmones, tráquea y bronquios capturan oxígeno del aire y eliminan dióxido de carbono mediante el intercambio gaseoso.</p>
+        <div class="fun-fact">💡 Respiramos unas 20,000 veces al día. Los alvéolos tienen un área total de ~70 m².</div>
+      </article>
+
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon verde">🥦</div>
+          <h3>Sistema Digestivo</h3>
+        </div>
+        <p>Descompone los alimentos en nutrientes: boca, esófago, estómago, intestinos, hígado y páncreas trabajando en conjunto.</p>
+        <div class="fun-fact">💡 El intestino delgado mide 6-7 metros y tiene millones de vellosidades para absorber nutrientes.</div>
+      </article>
+
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon morado">🧠</div>
+          <h3>Sistema Nervioso</h3>
+        </div>
+        <p>Cerebro, médula espinal y nervios coordinan todas las funciones del cuerpo. Procesa información y genera respuestas.</p>
+        <div class="fun-fact">💡 El cerebro tiene ~86 mil millones de neuronas conectadas por ~100 billones de sinapsis.</div>
+      </article>
+
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon naranja">🦴</div>
+          <h3>Sistema Esquelético</h3>
+        </div>
+        <p>206 huesos en el adulto dan soporte y protección al cuerpo, almacenan minerales y producen células sanguíneas en la médula.</p>
+        <div class="fun-fact">💡 Los bebés nacen con ~270 huesos; varios se fusionan durante el crecimiento.</div>
+      </article>
+
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon amarillo">⚡</div>
+          <h3>Sistema Muscular</h3>
+        </div>
+        <p>Más de 600 músculos permiten el movimiento, mantienen la postura y generan calor. Representan el 40% del peso corporal.</p>
+        <div class="fun-fact">💡 El músculo más fuerte en relación al tamaño es el masetero (mandíbula).</div>
+      </article>
+
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon rosa">🛡️</div>
+          <h3>Sistema Inmunitario</h3>
+        </div>
+        <p>Defiende el organismo contra patógenos mediante leucocitos, anticuerpos, linfocitos y otros mecanismos de respuesta inmune.</p>
+        <div class="fun-fact">💡 Producimos ~10 millones de anticuerpos diferentes para reconocer amenazas específicas.</div>
+      </article>
+
+      <article class="sistema-card fade-in">
+        <div class="sistema-top">
+          <div class="s-icon turquesa">⚗️</div>
+          <h3>Sistema Endócrino</h3>
+        </div>
+        <p>Glándulas como tiroides, suprarrenales e hipófisis secretan hormonas que regulan el metabolismo, crecimiento y reproducción.</p>
+        <div class="fun-fact">💡 La insulina (páncreas) es vital para regular el azúcar en sangre; su descubrimiento salvó millones de vidas.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. CURIOSIDADES ===== -->
+<section id="curiosidades" aria-labelledby="curiosidades-title">
+  <div class="container">
+    <div class="section-tag">🤯 Asombroso</div>
+    <h2 class="section-title" id="curiosidades-title"><em>Curiosidades</em> Biológicas</h2>
+    <p class="section-desc">La naturaleza es mucho más sorprendente de lo que imaginamos. Estos datos te dejarán sin palabras.</p>
+
+    <div class="curiosidades-grid">
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 01</div>
+        <h4>🐙 El pulpo, el alien de la Tierra</h4>
+        <p>Los pulpos tienen tres corazones, sangre azul (hemocianina) y nueve cerebros: uno central y uno en cada tentáculo. Además pueden editar su propio ARN sin mutaciones en el ADN.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 02</div>
+        <h4>🍄 La red fungosa del bosque</h4>
+        <p>Los hongos forman la "Wood Wide Web": una red subterránea de micelio que conecta los árboles de un bosque entero, permitiéndoles compartir nutrientes y señales de advertencia.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 03</div>
+        <h4>🐢 Tardigrados, los invencibles</h4>
+        <p>Estos animales microscópicos sobreviven el vacío del espacio, radiación extrema, temperaturas de -272°C a +150°C y presiones 6 veces mayores que las del océano profundo.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 04</div>
+        <h4>🦠 Tú eres mayormente microbio</h4>
+        <p>El cuerpo humano alberga aproximadamente 38 billones de bacterias, casi igual al número de células humanas. La mayoría son beneficiosas y esenciales para la digestión e inmunidad.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 05</div>
+        <h4>🌸 La flor que huele a cadáver</h4>
+        <p>El <em>Amorphophallus titanum</em> produce la inflorescencia más grande del mundo (3m) y emite un olor a carne podrida para atraer escarabajos y moscas como polinizadores.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 06</div>
+        <h4>🫀 ADN en cada célula</h4>
+        <p>Si el ADN de una sola célula humana se estirara completamente mediría ~2 metros. Todo el ADN de tu cuerpo extendido llegaría de la Tierra al Sol y de regreso unas 300 veces.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 07</div>
+        <h4>🦈 El tiburón de Groenlandia</h4>
+        <p>Es el vertebrado más longevo conocido. Pueden vivir más de 400 años y no alcanzan la madurez sexual hasta los 150 años. Su carne contiene TMAO, un anticongelante natural.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 08</div>
+        <h4>🌊 Bioluminiscencia marina</h4>
+        <p>El 76% de las especies marinas producen su propia luz. El mar puede brillar en la oscuridad gracias a millones de dinoflagelados que emiten luz al ser perturbados.</p>
+      </article>
+      <article class="curiosidad-card fade-in">
+        <div class="curiosidad-num"># 09</div>
+        <h4>🔬 Las células se renuevan</h4>
+        <p>La mayoría de las células de tu cuerpo se reemplazan continuamente: las del intestino cada 4 días, los glóbulos rojos cada 120 días, los huesos cada 10 años. Tu cuerpo es nuevo constantemente.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. LÍNEA DEL TIEMPO ===== -->
+<section id="timeline" aria-labelledby="tl-title">
+  <div class="container">
+    <div class="section-tag">📅 Historia</div>
+    <h2 class="section-title" id="tl-title">Grandes <em>Descubrimientos</em></h2>
+    <p class="section-desc">Una travesía por los hitos más importantes que han dado forma a la biología moderna.</p>
+
+    <div class="tl-container fade-in">
+      <div class="tl-line"></div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-year">📅 ~350 a.C.</div>
+          <h4>🏛️ Aristóteles clasifica la vida</h4>
+          <p>El filósofo griego crea el primer sistema de clasificación de seres vivos, sentando las bases de la zoología y la botánica occidental.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">📅 1665</div>
+          <h4>🔬 Hooke descubre la célula</h4>
+          <p>Robert Hooke observa corcho con un microscopio y acuña el término "célula" al ver las pequeñas cavidades que le recuerdan a las celdas de un monasterio.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-year">📅 1735</div>
+          <h4>🌿 Linneo y la taxonomía</h4>
+          <p>Carl Linnaeus publica <em>Systema Naturae</em> y crea el sistema de nomenclatura binomial que usamos hoy para clasificar todos los seres vivos.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">📅 1858–1859</div>
+          <h4>🦋 Darwin y la Selección Natural</h4>
+          <p>Charles Darwin publica <em>El origen de las especies</em>, revolucionando la biología con la teoría de la evolución mediante selección natural.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-year">📅 1865</div>
+          <h4>🫛 Mendel y la herencia</h4>
+          <p>Gregor Mendel publica sus experimentos con guisantes y establece las leyes de la herencia. Su trabajo no sería reconocido hasta 35 años después.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">📅 1928</div>
+          <h4>💊 Flemming descubre la penicilina</h4>
+          <p>Alexander Fleming observa cómo un hongo (Penicillium) mata bacterias en su plato de Petri, descubriendo el primer antibiótico que salvará cientos de millones de vidas.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-year">📅 1953</div>
+          <h4>🧬 Estructura del ADN</h4>
+          <p>Watson, Crick, Franklin y Wilkins descubren la estructura de doble hélice del ADN. Este descubrimiento revolucionó la biología molecular y la medicina.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">📅 1996</div>
+          <h4>🐑 La oveja Dolly es clonada</h4>
+          <p>El Instituto Roslin clona con éxito la primera mamífera adulta, la oveja Dolly, abriendo el debate ético y científico sobre la clonación.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-year">📅 2003</div>
+          <h4>🗺️ Proyecto Genoma Humano</h4>
+          <p>Se completa la secuenciación completa del genoma humano tras 13 años de trabajo internacional. Abre la era de la medicina genómica personalizada.</p>
+        </div>
+        <div class="tl-dot"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">📅 2012</div>
+          <h4>✂️ CRISPR-Cas9</h4>
+          <p>Jennifer Doudna y Emmanuelle Charpentier desarrollan la técnica CRISPR-Cas9 para editar genes con precisión. Ganaron el Premio Nobel de Química en 2020.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. DATOS SORPRENDENTES ===== -->
+<section id="datos" aria-labelledby="datos-title">
+  <div class="container">
+    <div class="section-tag">⚡ Datos Fascinantes</div>
+    <h2 class="section-title" id="datos-title">Números que <em>Asombran</em></h2>
+    <p class="section-desc">La biología es la ciencia de los extremos: escalas imposibles, velocidades increíbles y cantidades inimaginables.</p>
+
+    <div class="datos-grid fade-in">
+      <div class="dato-card">
+        <span class="dato-icon">🦠</span>
+        <span class="dato-num">10³⁰</span>
+        <span class="dato-desc">Bacterias estimadas en la Tierra — más que estrellas en el universo observable</span>
+      </div>
+      <div class="dato-card">
+        <span class="dato-icon">🧬</span>
+        <span class="dato-num">37 B</span>
+        <span class="dato-desc">Células en el cuerpo humano adulto, cada una con tu genoma completo</span>
+      </div>
+      <div class="dato-card">
+        <span class="dato-icon">⚡</span>
+        <span class="dato-num">120 m/s</span>
+        <span class="dato-desc">Velocidad máxima de un impulso nervioso en las fibras más rápidas</span>
+      </div>
+      <div class="dato-card">
+        <span class="dato-icon">🌳</span>
+        <span class="dato-num">3 B</span>
+        <span class="dato-desc">Árboles en la Tierra — aproximadamente 422 por cada ser humano</span>
+      </div>
+      <div class="dato-card">
+        <span class="dato-icon">🐋</span>
+        <span class="dato-num">190 t</span>
+        <span class="dato-desc">Peso máximo de la ballena azul, el animal más grande de la historia</span>
+      </div>
+      <div class="dato-card">
+        <span class="dato-icon">🦋</span>
+        <span class="dato-num">6.5M</span>
+        <span class="dato-desc">Huevos que pone una reina abeja durante su vida útil de 5-7 años</span>
+      </div>
+      <div class="dato-card">
+        <span class="dato-icon">🌺</span>
+        <span class="dato-num">391K</span>
+        <span class="dato-desc">Especies de plantas vasculares descritas por la ciencia en todo el mundo</span>
+      </div>
+      <div class="dato-card">
+        <span class="dato-icon">🔬</span>
+        <span class="dato-num">0.0001 mm</span>
+        <span class="dato-desc">Tamaño de las bacterias más pequeñas conocidas (Candidatus Nanoarchaeum)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <span class="footer-logo">🧬</span>
+  <p><strong style="color:var(--verde-claro)">BioEnciclopedia</strong> — Una mini enciclopedia visual interactiva</p>
+  <div class="footer-divider"></div>
+  <ul class="footer-links">
+    <li><a href="#que-es">¿Qué es?</a></li>
+    <li><a href="#ramas">Ramas</a></li>
+    <li><a href="#celulas">Células</a></li>
+    <li><a href="#adn">ADN</a></li>
+    <li><a href="#evolucion">Evolución</a></li>
+    <li><a href="#ecosistemas">Ecosistemas</a></li>
+    <li><a href="#sistema">Sistemas</a></li>
+    <li><a href="#curiosidades">Curiosidades</a></li>
+    <li><a href="#timeline">Historia</a></li>
+    <li><a href="#datos">Datos</a></li>
+  </ul>
+  <p style="font-size:0.78rem;color:rgba(255,255,255,0.35);margin-top:1rem">
+    Creado con HTML, CSS y JavaScript puro · Contenido educativo · 2025
+  </p>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-top" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* --- THEME TOGGLE --- */
+  const themeBtn = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  let darkMode = false;
+
+  themeBtn.addEventListener('click', () => {
+    darkMode = !darkMode;
+    html.setAttribute('data-theme', darkMode ? 'dark' : '');
+    themeBtn.textContent = darkMode ? '☀️ Claro' : '🌙 Oscuro';
+  });
+
+  /* --- HAMBURGER MENU --- */
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Close menu when link clicked
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  /* --- BACK TO TOP --- */
+  const backTop = document.getElementById('back-top');
+
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* --- FADE IN ON SCROLL --- */
+  const fadeEls = document.querySelectorAll('.fade-in');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  /* --- ACTIVE NAV LINK ON SCROLL --- */
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navAs.forEach(a => {
+      a.style.background = a.getAttribute('href') === '#' + current
+        ? 'rgba(116,198,157,0.18)' : '';
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--verde-claro)' : '';
+    });
+  });
+</script>
+</body>
+</html>
